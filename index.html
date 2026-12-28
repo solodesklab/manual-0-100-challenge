@@ -1044,7 +1044,7 @@
   <div class="topbar">
     <div class="brand">
       <h1>MANUAL 0–100</h1>
-      <span class="sub">REAL GEAR RATIOS · SELECT AUTO · v16</span>
+      <span class="sub">REAL GEAR RATIOS · SELECT AUTO · v17</span>
     </div>
     <div class="top-actions">
       <button class="pill-btn active" id="modeBtn0100" type="button">0–100</button>
@@ -1582,7 +1582,7 @@
   const BRANDS = ['ALL', 'SUPERCAR', 'SPORTS', 'Porsche', 'Ferrari', 'Lamborghini', 'Chevrolet', 'Nissan', 'BMW', 'Ford', 'Honda', 'Toyota', 'Mazda'];
   CARS.forEach(c => {
     c.brand = BRAND_MAP[c.id] || 'Other';
-    c.category = (c.topSpeedKmh || 0) >= 300 ? 'SUPERCAR' : 'SPORTS';
+    c.category = (c.topSpeedKmh || 0) >= 295 ? 'SUPERCAR' : 'SPORTS';
   });
   let favBrand = safeGet('fav_brand', 'ALL') || 'ALL';
   if (!BRANDS.includes(favBrand)) favBrand = 'ALL';
