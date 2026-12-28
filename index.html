@@ -1044,12 +1044,13 @@
   <div class="topbar">
     <div class="brand">
       <h1>MANUAL 0–100</h1>
-      <span class="sub">REAL GEAR RATIOS · SELECT AUTO · v11</span>
+      <span class="sub">REAL GEAR RATIOS · SELECT AUTO · v12</span>
     </div>
     <div class="top-actions">
       <button class="pill-btn active" id="modeBtn0100" type="button">0–100</button>
       <button class="pill-btn" id="modeBtn0160" type="button">0–160</button>
       <button class="pill-btn" id="modeBtn0230" type="button">0–230</button>
+      <button class="pill-btn" id="modeBtnVmax" type="button">MAX</button>
       <button class="pill-btn" id="soundBtn" type="button">SFX ON</button>
     </div>
   </div>
@@ -1253,7 +1254,7 @@
       ratios: [5.087, 2.991, 2.035, 1.594, 1.286, 1.000], finalDrive: 2.866,
       redline: 7500, idleRpm: 800, optShiftRpm: 7250,
       peakPowerLabel: '181 hp @ 7,000', peakTorqueLabel: '205 Nm @ 4,000',
-      ref0100: 6.1, ref0160: 15.2, shiftMs: 160,
+      ref0100: 6.1, ref0160: 15.2, topSpeedKmh: 219, shiftMs: 160,
       clutchBiteStart: 0.25, clutchBiteEnd: 0.72, launchRpmLow: 3000, launchRpmHigh: 4600,
       gripLimitG: 0.92, hasTurbo: false, boostFullRpm: 0, dragCdA: 0.62,
       revMatchAssist: false, engineTone: 'i4na',
@@ -1272,7 +1273,7 @@
       ratios: [3.626, 2.189, 1.541, 1.213, 1.000, 0.767], finalDrive: 4.100,
       redline: 7500, idleRpm: 800, optShiftRpm: 7200,
       peakPowerLabel: '228 hp @ 7,000', peakTorqueLabel: '250 Nm @ 3,700',
-      ref0100: 6.3, ref0160: 14.5, shiftMs: 170,
+      ref0100: 6.3, ref0160: 14.5, topSpeedKmh: 226, shiftMs: 170,
       clutchBiteStart: 0.27, clutchBiteEnd: 0.68, launchRpmLow: 3200, launchRpmHigh: 4500,
       gripLimitG: 0.94, hasTurbo: false, boostFullRpm: 0, dragCdA: 0.64,
       revMatchAssist: false, engineTone: 'f4',
@@ -1291,7 +1292,7 @@
       ratios: [3.625, 2.115, 1.529, 1.125, 0.911, 0.734], finalDrive: 3.842,
       redline: 7000, idleRpm: 800, optShiftRpm: 6700,
       peakPowerLabel: '329 PS @ 6,500', peakTorqueLabel: '420 Nm @ 2,600–4,000',
-      ref0100: 5.4, ref0160: 11.9, shiftMs: 180,
+      ref0100: 5.4, ref0160: 11.9, topSpeedKmh: 270, shiftMs: 180,
       clutchBiteStart: 0.30, clutchBiteEnd: 0.62, launchRpmLow: 2800, launchRpmHigh: 4000,
       gripLimitG: 0.88, hasTurbo: true, boostFullRpm: 2700, dragCdA: 0.74,
       revMatchAssist: true, engineTone: 'i4t',
@@ -1310,7 +1311,7 @@
       ratios: [3.133, 2.045, 1.481, 1.161, 0.971, 0.811], finalDrive: 4.756, // 1.160 primary × 4.100 FD
       redline: 9000, idleRpm: 900, optShiftRpm: 8750,
       peakPowerLabel: '240 hp @ 8,300', peakTorqueLabel: '207 Nm @ 7,500',
-      ref0100: 6.0, ref0160: 13.9, shiftMs: 150,
+      ref0100: 6.0, ref0160: 13.9, topSpeedKmh: 241, shiftMs: 150,
       clutchBiteStart: 0.32, clutchBiteEnd: 0.58, launchRpmLow: 5200, launchRpmHigh: 6600,
       gripLimitG: 0.98, hasTurbo: false, boostFullRpm: 0, dragCdA: 0.65,
       revMatchAssist: false, engineTone: 'i4vtec',
@@ -1329,7 +1330,7 @@
       ratios: [4.230, 2.530, 1.670, 1.230, 1.000, 0.830], finalDrive: 3.620,
       redline: 8000, idleRpm: 850, optShiftRpm: 7750,
       peakPowerLabel: '333 hp @ 7,900', peakTorqueLabel: '355 Nm @ 4,900',
-      ref0100: 5.1, ref0160: 11.4, shiftMs: 210,
+      ref0100: 5.1, ref0160: 11.4, topSpeedKmh: 250, shiftMs: 210,
       clutchBiteStart: 0.34, clutchBiteEnd: 0.56, launchRpmLow: 3600, launchRpmHigh: 4900,
       gripLimitG: 1.00, hasTurbo: false, boostFullRpm: 0, dragCdA: 0.67,
       revMatchAssist: false, engineTone: 'i6na',
@@ -1348,7 +1349,7 @@
       ratios: [3.250, 2.230, 1.610, 1.240, 1.000, 0.630], finalDrive: 3.730,
       redline: 7500, idleRpm: 700, optShiftRpm: 7250,
       peakPowerLabel: '500 hp @ 7,250', peakTorqueLabel: '567 Nm @ 4,900',
-      ref0100: 4.2, ref0160: 9.0, shiftMs: 195,
+      ref0100: 4.2, ref0160: 9.0, topSpeedKmh: 270, shiftMs: 195,
       clutchBiteStart: 0.35, clutchBiteEnd: 0.56, launchRpmLow: 2900, launchRpmHigh: 4100,
       gripLimitG: 1.02, hasTurbo: false, boostFullRpm: 0, dragCdA: 0.72,
       revMatchAssist: true, engineTone: 'v8',
@@ -1367,7 +1368,7 @@
       ratios: [3.827, 2.360, 1.685, 1.312, 1.000, 0.793], finalDrive: 3.545,
       redline: 8000, idleRpm: 900, optShiftRpm: 7650,
       peakPowerLabel: '280 PS official (~320 PS real)', peakTorqueLabel: '392 Nm @ 4,400',
-      ref0100: 4.9, ref0160: 11.4, shiftMs: 250,
+      ref0100: 4.9, ref0160: 11.4, topSpeedKmh: 250, shiftMs: 250,
       clutchBiteStart: 0.34, clutchBiteEnd: 0.54, launchRpmLow: 4800, launchRpmHigh: 6300,
       gripLimitG: 1.22, hasTurbo: true, boostFullRpm: 3900, dragCdA: 0.72,
       revMatchAssist: false, engineTone: 'i6tt',
@@ -1386,7 +1387,7 @@
       ratios: [3.750, 2.380, 1.720, 1.340, 1.080, 0.880], finalDrive: 4.30,
       redline: 9000, idleRpm: 950, optShiftRpm: 8750,
       peakPowerLabel: '510 PS @ 8,500', peakTorqueLabel: '450 Nm @ 6,250',
-      ref0100: 3.9, ref0160: 7.9, shiftMs: 140,
+      ref0100: 3.9, ref0160: 7.9, topSpeedKmh: 318, shiftMs: 140,
       clutchBiteStart: 0.36, clutchBiteEnd: 0.52, launchRpmLow: 4200, launchRpmHigh: 5600,
       gripLimitG: 1.15, hasTurbo: false, boostFullRpm: 0, dragCdA: 0.68,
       revMatchAssist: true, engineTone: 'f6',
@@ -1405,9 +1406,9 @@
       ratios: [2.769, 1.722, 1.227, 0.962, 0.767], finalDrive: 3.63,
       redline: 7750, idleRpm: 1000, optShiftRpm: 7400,
       peakPowerLabel: '478 PS @ 7,000', peakTorqueLabel: '577 Nm @ 4,000',
-      ref0100: 3.8, ref0160: 7.8, ref0230: 14.5, shiftMs: 210,
+      ref0100: 3.8, ref0160: 7.8, ref0230: 14.5, topSpeedKmh: 324, shiftMs: 210,
       clutchBiteStart: 0.38, clutchBiteEnd: 0.56, launchRpmLow: 3800, launchRpmHigh: 5000,
-      gripLimitG: 1.05, hasTurbo: true, boostFullRpm: 3800, dragCdA: 0.66,
+      gripLimitG: 1.05, hasTurbo: true, boostFullRpm: 3800, dragCdA: 0.62,
       revMatchAssist: false, engineTone: 'v8',
       shiftWindowLow: 210, shiftWindowHigh: 190, powerShiftPenaltyS: 0.22, missShiftPenaltyS: 0.35,
       clutchReleaseSpeed: 12.0,
@@ -1424,7 +1425,7 @@
       ratios: [2.29, 1.61, 1.21, 1.00, 0.82, 0.68], finalDrive: 3.42,
       redline: 6600, idleRpm: 750, optShiftRpm: 6350,
       peakPowerLabel: '650 hp @ 6,400', peakTorqueLabel: '881 Nm @ 3,600',
-      ref0100: 3.3, ref0160: 6.8, ref0230: 13.4, shiftMs: 155,
+      ref0100: 3.3, ref0160: 6.8, ref0230: 13.4, topSpeedKmh: 315, shiftMs: 155,
       clutchBiteStart: 0.33, clutchBiteEnd: 0.54, launchRpmLow: 2800, launchRpmHigh: 4000,
       gripLimitG: 1.18, hasTurbo: false, boostFullRpm: 0, dragCdA: 0.64,
       revMatchAssist: true, engineTone: 'v8',
@@ -1443,7 +1444,7 @@
       ratios: [3.20, 1.87, 1.36, 1.07, 0.90, 0.75], finalDrive: 4.44,
       redline: 8400, idleRpm: 950, optShiftRpm: 8150,
       peakPowerLabel: '612 PS @ 8,000', peakTorqueLabel: '590 Nm @ 5,750',
-      ref0100: 3.5, ref0160: 6.8, ref0230: 12.6, shiftMs: 145,
+      ref0100: 3.5, ref0160: 6.8, ref0230: 12.6, topSpeedKmh: 330, shiftMs: 145,
       clutchBiteStart: 0.42, clutchBiteEnd: 0.53, launchRpmLow: 3800, launchRpmHigh: 5000,
       gripLimitG: 1.17, hasTurbo: false, boostFullRpm: 0, dragCdA: 0.62,
       revMatchAssist: false, engineTone: 'v10',
@@ -1462,7 +1463,7 @@
       ratios: [3.091, 2.105, 1.565, 1.241, 0.966, 0.806], finalDrive: 3.18,
       redline: 8500, idleRpm: 950, optShiftRpm: 8250,
       peakPowerLabel: '640 PS @ 8,000', peakTorqueLabel: '660 Nm @ 6,000',
-      ref0100: 3.4, ref0160: 7.2, ref0230: 14.2, shiftMs: 225,
+      ref0100: 3.4, ref0160: 7.2, ref0230: 14.2, topSpeedKmh: 340, shiftMs: 225,
       clutchBiteStart: 0.36, clutchBiteEnd: 0.55, launchRpmLow: 4600, launchRpmHigh: 6000,
       gripLimitG: 1.28, hasTurbo: false, boostFullRpm: 0, dragCdA: 0.65,
       revMatchAssist: false, engineTone: 'v12',
@@ -1481,7 +1482,7 @@
       ratios: [3.75, 2.38, 1.72, 1.34, 1.11, 0.96, 0.84], finalDrive: 3.97,
       redline: 9000, idleRpm: 950, optShiftRpm: 8800,
       peakPowerLabel: '525 PS @ 8,500', peakTorqueLabel: '465 Nm @ 6,300',
-      ref0100: 3.2, ref0160: 6.8, ref0230: 13.0, shiftMs: 50,
+      ref0100: 3.2, ref0160: 6.8, ref0230: 13.0, topSpeedKmh: 296, shiftMs: 50,
       clutchBiteStart: 0.25, clutchBiteEnd: 0.45, launchRpmLow: 4200, launchRpmHigh: 5600,
       gripLimitG: 1.24, hasTurbo: false, boostFullRpm: 0, dragCdA: 0.72,
       revMatchAssist: true, engineTone: 'f6',
@@ -1500,7 +1501,7 @@
       ratios: [5.00, 3.20, 2.14, 1.72, 1.31, 1.00, 0.82, 0.64], finalDrive: 3.15,
       redline: 7200, idleRpm: 750, optShiftRpm: 6850,
       peakPowerLabel: '530 PS @ 6,250', peakTorqueLabel: '650 Nm @ 2,750',
-      ref0100: 3.5, ref0160: 7.6, ref0230: 14.8, shiftMs: 85,
+      ref0100: 3.5, ref0160: 7.6, ref0230: 14.8, topSpeedKmh: 290, shiftMs: 85,
       clutchBiteStart: 0.25, clutchBiteEnd: 0.45, launchRpmLow: 2800, launchRpmHigh: 3800,
       gripLimitG: 1.25, hasTurbo: true, boostFullRpm: 2750, dragCdA: 0.69,
       revMatchAssist: true, engineTone: 'i6tt',
@@ -1519,7 +1520,7 @@
       ratios: [3.97, 2.66, 1.98, 1.56, 1.24, 1.00, 0.81], finalDrive: 3.15,
       redline: 8000, idleRpm: 900, optShiftRpm: 7750,
       peakPowerLabel: '720 PS @ 8,000', peakTorqueLabel: '770 Nm @ 3,000',
-      ref0100: 2.85, ref0160: 5.9, ref0230: 10.6, shiftMs: 45,
+      ref0100: 2.85, ref0160: 5.9, ref0230: 10.6, topSpeedKmh: 340, shiftMs: 45,
       clutchBiteStart: 0.25, clutchBiteEnd: 0.45, launchRpmLow: 3200, launchRpmHigh: 4500,
       gripLimitG: 1.28, hasTurbo: true, boostFullRpm: 3000, dragCdA: 0.65,
       revMatchAssist: true, engineTone: 'v8',
@@ -1550,7 +1551,7 @@
         if (parsed && typeof parsed === 'object') return parsed;
       }
     } catch {}
-    return { '0100': {}, '0160': {}, '0230': {} };
+    return { '0100': {}, '0160': {}, '0230': {}, 'vmax': {} };
   }
   function saveLocalScore(mode, carId, entry) {
     if (!boardsData[mode]) boardsData[mode] = {};
@@ -1659,8 +1660,27 @@
   const modeBtn0100 = document.getElementById('modeBtn0100');
   const modeBtn0160 = document.getElementById('modeBtn0160');
   const modeBtn0230 = document.getElementById('modeBtn0230');
-  function targetKmhForMode(m) { return m === '0100' ? 100 : m === '0160' ? 160 : 230; }
-  function refForMode(car, m) { if (m === '0100') return car.ref0100; if (m === '0160') return car.ref0160; return car.ref0230 || Number((car.ref0160 * 2.15).toFixed(1)); }
+  const modeBtnVmax = document.getElementById('modeBtnVmax');
+  function targetKmhForMode(m) {
+    if (m === '0100') return 100;
+    if (m === '0160') return 160;
+    if (m === '0230') return 230;
+    return currentCar.topSpeedKmh || 300;
+  }
+  function modeShortFor(m, car) {
+    if (m === '0100') return '0–100';
+    if (m === '0160') return '0–160';
+    if (m === '0230') return '0–230';
+    return `0–${(car || currentCar).topSpeedKmh || 300} MAX`;
+  }
+  function refForMode(car, m) {
+    if (m === '0100') return car.ref0100;
+    if (m === '0160') return car.ref0160;
+    if (m === '0230') return car.ref0230 || Number((car.ref0160 * 2.15).toFixed(1));
+    const base230 = car.ref0230 || (car.ref0160 * 2.15);
+    const vmax = car.topSpeedKmh || 300;
+    return Number((base230 * Math.pow(vmax / 230, 1.55)).toFixed(1));
+  }
 
   nickInput.value = safeGet('player_nickname', '') || '';
 
@@ -2289,7 +2309,7 @@
     const nick = safeGet('player_nickname', '') || '';
     driverChipText.textContent = nick ? nick : 'Driver';
     const rows = (boardsData && boardsData[targetMode] && boardsData[targetMode][currentCar.id]) || [];
-    const modeShort = targetMode === '0100' ? '0–100' : '0–160';
+    const modeShort = modeShortFor(targetMode, currentCar);
     if (rows.length > 0) {
       const top = rows[0];
       wrBannerText.innerHTML = `${escHtml(currentCar.shortName)} ${modeShort} · ${escHtml(top.nickname)} <span class="wr-time">${Number(top.time_s).toFixed(2)}s</span>`;
@@ -2385,7 +2405,7 @@
       btn.className = 'car-tab' + (car.id === currentCar.id ? ' selected' : '');
       btn.style.setProperty('--car-accent', car.accent);
       const best = getBest(car.id, targetMode);
-      const bestText = best ? `Best ${best.toFixed(2)}s` : `Ref ${targetMode === '0100' ? car.ref0100 : car.ref0160}s`;
+      const bestText = best ? `Best ${best.toFixed(2)}s` : `Ref ${refForMode(car, targetMode)}s`;
       const favTag = (favBrand !== 'ALL' && car.brand === favBrand) ? '<span class="car-fav-tag">★ PICK</span>' : '';
       btn.innerHTML = `
         <div class="car-top"><span class="car-diff">${car.diffLabel}${favTag}</span><span class="car-code">${car.drivetrain}</span></div>
@@ -2421,7 +2441,7 @@
   }
 
   function renderLeaderboard() {
-    const modeLabel = targetMode === '0100' ? '0–100 km/h' : targetMode === '0160' ? '0–160 km/h' : '0–230 km/h';
+    const modeLabel = `${modeShortFor(targetMode, currentCar)} km/h`;
     const ref = refForMode(currentCar, targetMode);
     lbTitle.textContent = `${currentCar.shortName} · LOCAL TOP 10`;
     lbSub.textContent = `${modeLabel} · Factory benchmark ${ref.toFixed(1)}s`;
@@ -2514,6 +2534,7 @@
     if (!found) return;
     currentCar = found;
     safeSet('last_car', id);
+    if (modeBtnVmax) modeBtnVmax.textContent = targetMode === 'vmax' ? `MAX ${found.topSpeedKmh}` : 'MAX';
     appEl.style.setProperty('--car-accent', found.accent);
     diffRuleEl.textContent = found.diffRule;
     buildGaugeCluster(found);
@@ -2765,11 +2786,14 @@
     modeBtn0100.classList.toggle('active', m === '0100');
     modeBtn0160.classList.toggle('active', m === '0160');
     modeBtn0230.classList.toggle('active', m === '0230');
+    if (modeBtnVmax) modeBtnVmax.classList.toggle('active', m === 'vmax');
+    if (modeBtnVmax) modeBtnVmax.textContent = m === 'vmax' ? `MAX ${currentCar.topSpeedKmh}` : 'MAX';
     renderGarage(); renderLeaderboard(); renderWrBanner(); resetRun(); refreshBoard();
   }
   modeBtn0100.addEventListener('click', () => setTargetMode('0100'));
   modeBtn0160.addEventListener('click', () => setTargetMode('0160'));
   modeBtn0230.addEventListener('click', () => setTargetMode('0230'));
+  if (modeBtnVmax) modeBtnVmax.addEventListener('click', () => setTargetMode('vmax'));
   submitScoreBtn.addEventListener('click', submitScore);
   const resCloseBtn = document.getElementById('resCloseBtn');
   const resAgainBtn = document.getElementById('resAgainBtn');
