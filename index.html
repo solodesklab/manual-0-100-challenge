@@ -1044,7 +1044,7 @@
   <div class="topbar">
     <div class="brand">
       <h1>MANUAL 0–100</h1>
-      <span class="sub">REAL GEAR RATIOS · SELECT AUTO · v15</span>
+      <span class="sub">REAL GEAR RATIOS · SELECT AUTO · v16</span>
     </div>
     <div class="top-actions">
       <button class="pill-btn active" id="modeBtn0100" type="button">0–100</button>
@@ -2942,7 +2942,16 @@
           wheelForce = maxTractionF * 0.94;
         } else slipRatio = Math.max(0, slipRatio - dt * 3.5);
 
-        if (rpm >= currentCar.redline) { rpm = currentCar.redline - 90; revCutTimer = 0.065; wheelForce *= 0.05; }
+        if (rpm >= currentCar.redline) {
+          rpm = currentCar.redline - Math.max(380, Math.round(currentCar.redline * 0.055));
+          revCutTimer = 0.115;
+          wheelForce = 0;
+          speedMs = Math.max(0, speedMs - 0.55 * dt);
+        } else if (revCutTimer > 0) {
+          const cutDrop = Math.max(220, Math.round(currentCar.redline * 0.04));
+          rpm = Math.max(currentCar.idleRpm, Math.min(rpm, currentCar.redline - cutDrop * (revCutTimer / 0.115)));
+          wheelForce *= 0.08;
+        }
         // Add realistic engine braking when off-throttle
         const engBrakeF = (gasInput < 0.05 && speedMs > 1.0 && gear > 0)
           ? (currentCar.ratios[gear - 1] * currentCar.finalDrive * (0.25 + (rpm / currentCar.redline) * 0.75) * 42)
