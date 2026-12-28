@@ -1044,7 +1044,7 @@
   <div class="topbar">
     <div class="brand">
       <h1>MANUAL 0–100</h1>
-      <span class="sub">REAL GEAR RATIOS · SELECT AUTO · v10</span>
+      <span class="sub">REAL GEAR RATIOS · SELECT AUTO · v11</span>
     </div>
     <div class="top-actions">
       <button class="pill-btn active" id="modeBtn0100" type="button">0–100</button>
@@ -1541,7 +1541,38 @@
   let currentCar = CARS.find(c => c.id === safeGet('last_car', 'mx5')) || CARS[0];
   let targetMode = '0100';
   let soundEnabled = safeGet('sound_muted', '0') !== '1';
-  let boardsData = (window.initialData && window.initialData.boards) ? window.initialData.boards : { '0100': {}, '0160': {}, '0230': {} };
+  const LOCAL_BOARD_KEY = 'manual0100_local_board_v1';
+  function loadLocalBoards() {
+    try {
+      const raw = localStorage.getItem(LOCAL_BOARD_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch {}
+    return { '0100': {}, '0160': {}, '0230': {} };
+  }
+  function saveLocalScore(mode, carId, entry) {
+    if (!boardsData[mode]) boardsData[mode] = {};
+    const list = Array.isArray(boardsData[mode][carId]) ? boardsData[mode][carId].slice() : [];
+    list.push({
+      nickname: entry.nickname,
+      time_s: Number(entry.time_s),
+      launch_grade: entry.launch_grade || '—',
+      shifts: entry.shifts || 0,
+      misses: entry.misses || 0,
+      perfects: entry.perfects || 0,
+      ts: entry.ts || Date.now()
+    });
+    list.sort((a, b) => Number(a.time_s) - Number(b.time_s));
+    const idx = list.findIndex(r => r.ts === entry.ts || (r.nickname === entry.nickname && Number(r.time_s) === Number(entry.time_s)));
+    const trimmed = list.slice(0, 10).map((r, i) => ({ ...r, rank: i + 1 }));
+    boardsData[mode][carId] = trimmed;
+    try { localStorage.setItem(LOCAL_BOARD_KEY, JSON.stringify(boardsData)); } catch {}
+    const rank = idx >= 0 ? idx + 1 : trimmed.length;
+    return { rank, total: list.length, rows: trimmed };
+  }
+  let boardsData = (window.initialData && window.initialData.boards) ? window.initialData.boards : loadLocalBoards();
   const BRAND_MAP = {
     mx5: 'Mazda', gr86: 'Toyota', fl5: 'Honda', s2k: 'Honda',
     m3: 'BMW', dh: 'Ford', r34: 'Nissan', gt3: 'Porsche',
@@ -2392,11 +2423,11 @@
   function renderLeaderboard() {
     const modeLabel = targetMode === '0100' ? '0–100 km/h' : targetMode === '0160' ? '0–160 km/h' : '0–230 km/h';
     const ref = refForMode(currentCar, targetMode);
-    lbTitle.textContent = `${currentCar.shortName} · TOP 10`;
+    lbTitle.textContent = `${currentCar.shortName} · LOCAL TOP 10`;
     lbSub.textContent = `${modeLabel} · Factory benchmark ${ref.toFixed(1)}s`;
     const rows = (boardsData && boardsData[targetMode] && boardsData[targetMode][currentCar.id]) || [];
     if (!rows.length) {
-      lbBody.innerHTML = `<div class="lb-empty">No records yet — set the first world record!</div>`;
+      lbBody.innerHTML = `<div class="lb-empty">No records yet — set your first best time!</div>`;
       renderWrBanner();
       return;
     }
@@ -2454,8 +2485,20 @@
       lbSubmitMsg.textContent = `Saved! Rank #${data.rank} of ${data.total}`;
       lbSubmitMsg.className = 'lb-msg ok';
     } catch {
-      lbSubmitMsg.textContent = 'View-only link is read-only. Submit inside Pickle app!';
-      lbSubmitMsg.className = 'lb-msg err';
+      const localEntry = {
+        nickname: nick,
+        time_s: lastFinishedTime,
+        launch_grade: launchGrade,
+        shifts: shiftCount,
+        misses: missCount,
+        perfects: perfectCount,
+        ts: Date.now()
+      };
+      const localRes = saveLocalScore(targetMode, currentCar.id, localEntry);
+      scoreSubmitted = true;
+      renderLeaderboard();
+      lbSubmitMsg.textContent = `Saved locally! Rank #${localRes.rank} of ${localRes.total}`;
+      lbSubmitMsg.className = 'lb-msg ok';
     } finally {
       submitScoreBtn.disabled = false;
     }
