@@ -1044,7 +1044,7 @@
   <div class="topbar">
     <div class="brand">
       <h1>MANUAL 0–100</h1>
-      <span class="sub">REAL GEAR RATIOS · SELECT AUTO · v12</span>
+      <span class="sub">REAL GEAR RATIOS · SELECT AUTO · v13</span>
     </div>
     <div class="top-actions">
       <button class="pill-btn active" id="modeBtn0100" type="button">0–100</button>
@@ -1580,8 +1580,11 @@
     cgt: 'Porsche', f40: 'Ferrari', c7z06: 'Chevrolet', lp640: 'Lamborghini',
     gt3rs: 'Porsche', m4comp: 'BMW', pista488: 'Ferrari'
   };
-  const BRANDS = ['ALL', 'Porsche', 'Ferrari', 'Lamborghini', 'Chevrolet', 'Nissan', 'BMW', 'Ford', 'Honda', 'Toyota', 'Mazda'];
-  CARS.forEach(c => { c.brand = BRAND_MAP[c.id] || 'Other'; });
+  const BRANDS = ['ALL', 'SUPERCAR', 'SPORTS', 'Porsche', 'Ferrari', 'Lamborghini', 'Chevrolet', 'Nissan', 'BMW', 'Ford', 'Honda', 'Toyota', 'Mazda'];
+  CARS.forEach(c => {
+    c.brand = BRAND_MAP[c.id] || 'Other';
+    c.category = (c.topSpeedKmh || 0) >= 300 ? 'SUPERCAR' : 'SPORTS';
+  });
   let favBrand = safeGet('fav_brand', 'ALL') || 'ALL';
   if (!BRANDS.includes(favBrand)) favBrand = 'ALL';
   let activeBrandFilter = 'ALL';
@@ -2325,8 +2328,13 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'brand-chip' + (activeBrandFilter === brand ? ' active' : '');
-      const star = (brand !== 'ALL' && brand === favBrand) ? '★ ' : '';
-      btn.textContent = brand === 'ALL' ? 'ALL (15)' : `${star}${brand}`;
+      const star = (brand !== 'ALL' && brand !== 'SUPERCAR' && brand !== 'SPORTS' && brand === favBrand) ? '★ ' : '';
+      const superCnt = CARS.filter(c => c.category === 'SUPERCAR').length;
+      const sportsCnt = CARS.filter(c => c.category === 'SPORTS').length;
+      btn.textContent = brand === 'ALL' ? `ALL (${CARS.length})`
+        : brand === 'SUPERCAR' ? `SUPERCAR (${superCnt})`
+        : brand === 'SPORTS' ? `SPORTS (${sportsCnt})`
+        : `${star}${brand}`;
       btn.addEventListener('click', () => {
         activeBrandFilter = brand;
         renderBrandFilter();
@@ -2341,7 +2349,11 @@
   }
 
   function getFilteredCars() {
-    let list = activeBrandFilter === 'ALL' ? [...CARS] : CARS.filter(c => c.brand === activeBrandFilter);
+    let list;
+    if (activeBrandFilter === 'ALL') list = [...CARS];
+    else if (activeBrandFilter === 'SUPERCAR') list = CARS.filter(c => c.category === 'SUPERCAR');
+    else if (activeBrandFilter === 'SPORTS') list = CARS.filter(c => c.category === 'SPORTS');
+    else list = CARS.filter(c => c.brand === activeBrandFilter);
     if (activeBrandFilter === 'ALL' && favBrand !== 'ALL') {
       list.sort((a, b) => (a.brand === favBrand ? -1 : 0) - (b.brand === favBrand ? -1 : 0));
     }
@@ -2534,7 +2546,7 @@
     if (!found) return;
     currentCar = found;
     safeSet('last_car', id);
-    if (modeBtnVmax) modeBtnVmax.textContent = targetMode === 'vmax' ? `MAX ${found.topSpeedKmh}` : 'MAX';
+    syncModeButtonsForCar(found);
     appEl.style.setProperty('--car-accent', found.accent);
     diffRuleEl.textContent = found.diffRule;
     buildGaugeCluster(found);
@@ -2782,12 +2794,9 @@
   soundBtn.classList.toggle('active', soundEnabled);
 
   function setTargetMode(m) {
+    if (m === 'vmax' && currentCar.category !== 'SUPERCAR') m = '0230';
     targetMode = m;
-    modeBtn0100.classList.toggle('active', m === '0100');
-    modeBtn0160.classList.toggle('active', m === '0160');
-    modeBtn0230.classList.toggle('active', m === '0230');
-    if (modeBtnVmax) modeBtnVmax.classList.toggle('active', m === 'vmax');
-    if (modeBtnVmax) modeBtnVmax.textContent = m === 'vmax' ? `MAX ${currentCar.topSpeedKmh}` : 'MAX';
+    syncModeButtonsForCar(currentCar);
     renderGarage(); renderLeaderboard(); renderWrBanner(); resetRun(); refreshBoard();
   }
   modeBtn0100.addEventListener('click', () => setTargetMode('0100'));
@@ -2795,6 +2804,19 @@
   modeBtn0230.addEventListener('click', () => setTargetMode('0230'));
   if (modeBtnVmax) modeBtnVmax.addEventListener('click', () => setTargetMode('vmax'));
   submitScoreBtn.addEventListener('click', submitScore);
+  function syncModeButtonsForCar(car) {
+    if (!modeBtnVmax) return;
+    const isSuper = (car.category === 'SUPERCAR');
+    modeBtnVmax.style.display = isSuper ? '' : 'none';
+    if (!isSuper && targetMode === 'vmax') {
+      targetMode = '0230';
+    }
+    modeBtn0100.classList.toggle('active', targetMode === '0100');
+    modeBtn0160.classList.toggle('active', targetMode === '0160');
+    modeBtn0230.classList.toggle('active', targetMode === '0230');
+    modeBtnVmax.classList.toggle('active', targetMode === 'vmax');
+    modeBtnVmax.textContent = targetMode === 'vmax' ? `MAX ${car.topSpeedKmh}` : 'MAX';
+  }
   const resCloseBtn = document.getElementById('resCloseBtn');
   const resAgainBtn = document.getElementById('resAgainBtn');
   if (resCloseBtn) resCloseBtn.addEventListener('click', () => resultBanner.classList.remove('show'));
