@@ -1044,7 +1044,7 @@
   <div class="topbar">
     <div class="brand">
       <h1>MANUAL 0–100</h1>
-      <span class="sub">REAL GEAR RATIOS · SELECT AUTO · v17</span>
+      <span class="sub">REAL GEAR RATIOS · SELECT AUTO · v18</span>
     </div>
     <div class="top-actions">
       <button class="pill-btn active" id="modeBtn0100" type="button">0–100</button>
@@ -1090,6 +1090,7 @@
     <div class="lb-msg" id="lbSubmitMsg"></div>
       <div style="display:flex;gap:10px;margin-top:14px;">
         <button class="btn-sub" id="resCloseBtn" type="button" style="flex:1;">Close</button>
+        <button class="btn-main" id="resShareBtn" type="button" style="flex:2;">Copy Challenge</button>
       </div>
       <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#94a3b8;">
         <a href="https://www.youtube.com/@Select_auto_car" target="_blank" rel="noopener noreferrer" style="color:#cbd5e1;text-decoration:none;">▶ SelectAuto Shorts</a>
@@ -2816,6 +2817,26 @@
   }
   const resCloseBtn = document.getElementById('resCloseBtn');
   if (resCloseBtn) resCloseBtn.addEventListener('click', () => resultBanner.classList.remove('show'));
+  const resShareBtn = document.getElementById('resShareBtn');
+  if (resShareBtn) resShareBtn.addEventListener('click', async () => {
+    const modeLabel = modeShortFor(targetMode, currentCar);
+    const tStr = lastFinishedTime !== null ? lastFinishedTime.toFixed(2) : '—';
+    const text = `I hit ${tStr}s (${modeLabel}) in the ${currentCar.shortName} in Manual 0–100 Challenge! Beat my time: https://solodesklab.github.io/manual-0-100-challenge/`;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+      }
+      resShareBtn.textContent = 'Copied!';
+      setTimeout(() => { resShareBtn.textContent = 'Copy Challenge'; }, 1600);
+    } catch {
+      lbSubmitMsg.textContent = text;
+      lbSubmitMsg.className = 'lb-msg ok';
+    }
+  });
   if (paddleDown) paddleDown.addEventListener('pointerdown', e => { e.preventDefault(); initAudio(); shiftTo(Math.max(0, gear - 1)); });
   if (paddleUp) paddleUp.addEventListener('pointerdown', e => { e.preventDefault(); initAudio(); shiftTo(Math.min(currentCar.ratios.length, gear + 1)); });
   lbRefreshBtn.addEventListener('click', refreshBoard);
