@@ -1044,7 +1044,7 @@
   <div class="topbar">
     <div class="brand">
       <h1>MANUAL 0–100</h1>
-      <span class="sub">REAL GEAR RATIOS · SELECT AUTO · v13</span>
+      <span class="sub">REAL GEAR RATIOS · SELECT AUTO · v14</span>
     </div>
     <div class="top-actions">
       <button class="pill-btn active" id="modeBtn0100" type="button">0–100</button>
@@ -2952,15 +2952,15 @@
           : 0;
         const accel = (wheelForce - engBrakeF - 0.5 * 1.225 * currentCar.dragCdA * speedMs * speedMs - currentCar.weightKg * 9.81 * 0.015) / currentCar.weightKg;
         speedMs = Math.max(0, speedMs + accel * dt);
-        // Sporty rev-match auto downshift while off-throttle (~40% redline, safe under 90% in lower gear)
-        const dsTriggerRpm = Math.max(currentCar.idleRpm + 1800, currentCar.redline * 0.40);
+        // Track-style high-RPM rev-match auto downshift while off-throttle (~55% redline, safe under 94% in lower gear)
+        const dsTriggerRpm = Math.max(currentCar.idleRpm + 2400, currentCar.redline * 0.55);
         if (gasInput < 0.08 && gear > 1 && shiftLockMs === 0 && rpm < dsTriggerRpm && speedMs > 1.0) {
           const nextRpm = rpmForSpeedMs(currentCar, speedMs, gear - 1);
-          if (nextRpm < currentCar.redline * 0.90) {
+          if (nextRpm < currentCar.redline * 0.94) {
             gear -= 1;
-            rpm = Math.min(currentCar.redline - 250, nextRpm + 650);
-            shiftLockMs = 85;
-            playClick(215, 0.05, 0.15);
+            rpm = Math.min(currentCar.redline - 180, nextRpm + 900);
+            shiftLockMs = 75;
+            playClick(235, 0.055, 0.17);
             updateGearButtons();
           }
         }
